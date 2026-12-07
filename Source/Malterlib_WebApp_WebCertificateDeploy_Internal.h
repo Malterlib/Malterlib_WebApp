@@ -45,7 +45,13 @@ namespace NMib::NWebApp
 			CActorSubscription m_ChangesSubscription;
 		};
 
-		CInternal(CWebCertificateDeployActor *_pThis, TCActor<CActorDistributionManager> const &_DistributionManager, TCActor<CDistributedActorTrustManager> const &_TrustManager);
+		CInternal
+			(
+				DMibOwnActor CWebCertificateDeployActor *_pThis
+				, TCActor<CActorDistributionManager> const &_DistributionManager
+				, TCActor<CDistributedActorTrustManager> const &_TrustManager
+			)
+		;
 
 		TCFuture<void> f_SecretsManagerAddedWithRetry(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);
 		TCFuture<void> f_SecretsManagerAdded(TCDistributedActor<CSecretsManager> _SecretsManager, CTrustedActorInfo _Info);
@@ -59,7 +65,7 @@ namespace NMib::NWebApp
 		TCFuture<void> f_UpdateDomain(CStr _DomainName);
 		void f_UpdateDomainStatus(CDomain &o_Domain, CHostInfo const &_HostInfo, EStatusSeverity _Severity, CStr const &_Status);
 
-		CWebCertificateDeployActor *m_pThis;
+		DMibOwnActor CWebCertificateDeployActor *m_pThis;
 		TCActor<CActorDistributionManager> m_DistributionManager;
 		TCActor<CDistributedActorTrustManager> m_TrustManager;
 		TCTrustedActorSubscription<CSecretsManager> m_SecretsManagerSubscription;
