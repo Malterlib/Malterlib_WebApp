@@ -222,7 +222,12 @@ namespace NMib::NWebApp::NWebAppManager
 		return *mp_pWebAppManangerImpl;
 	}
 
-	ICWebAppManager::ICWebAppManager(CDistributedAppState const &_AppState, CWebAppManagerOptions const &_Options, TCSet<CStr> const &_Tags)
+	ICWebAppManager::ICWebAppManager
+		(
+			DMibKeepsArgument CDistributedAppState const &_AppState
+			, DMibKeepsArgument CWebAppManagerOptions const &_Options
+			, DMibKeepsArgument TCSet<CStr> const &_Tags
+		)
 		: m_AppState(_AppState)
 		, m_Options(_Options)
 		, m_Tags(_Tags)

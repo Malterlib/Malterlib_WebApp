@@ -203,7 +203,7 @@ namespace NMib::NWebApp::NWebAppManager
 
 	struct ICWebAppManager
 	{
-		ICWebAppManager(CDistributedAppState const &_AppState, CWebAppManagerOptions const &_Options, TCSet<CStr> const &_Tags);
+		ICWebAppManager(DMibKeepsArgument CDistributedAppState const &_AppState, DMibKeepsArgument CWebAppManagerOptions const &_Options, DMibKeepsArgument TCSet<CStr> const &_Tags);
 		virtual ~ICWebAppManager();
 
 		virtual CEJsonSorted f_GetConfigValue(CStr const &_Name, CEJsonSorted const &_Default) const = 0;
