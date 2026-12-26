@@ -44,7 +44,7 @@ namespace NMib::NWebApp::NWebAppManager
 
 		struct CEnvironmentVariable
 		{
-			CStr const &f_GetName() const;
+			DMibReturnsPart() CStr const &f_GetName() const;
 
 			CStr m_Setting;
 			TCOptional<CStr> m_Default;
@@ -82,7 +82,7 @@ namespace NMib::NWebApp::NWebAppManager
 				TCVector<CSearchReplace> m_SearchReplace;
 			};
 
-			CStr const &f_GetName() const;
+			DMibReturnsPart() CStr const &f_GetName() const;
 			bool f_IsStatic() const;
 			bool f_IsNpmDynamic() const;
 			bool f_IsDynamicServer() const;
@@ -327,7 +327,7 @@ namespace NMib::NWebApp::NWebAppManager
 
 		struct CAppLaunch
 		{
-			CAppLaunchKey const &f_GetKey() const;
+			DMibReturnsPart() CAppLaunchKey const &f_GetKey() const;
 			ch8 const *f_PortDelim() const;
 
 			TCVariant<void, CNormalProcessLaunch, TCUniquePointer<CDistributedApp_LaunchInfo>> m_Launch;

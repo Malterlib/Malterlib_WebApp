@@ -30,8 +30,8 @@ namespace NMib::NWebApp
 
 		struct CDomain
 		{
-			CStr const &f_GetName() const;
-			CDomainStatus const *f_GetCurrentStatus() const;
+			DMibReturnsPart() CStr const &f_GetName() const;
+			DMibReturnsPart() CDomainStatus const *f_GetCurrentStatus() const;
 			CStr f_GetSecretFolder() const;
 
 			CDomainSettings m_Settings;
