@@ -6,31 +6,18 @@
 
 namespace NMib::NWebApp::NAcmeManager
 {
-	EPublicKeyType CAcmeManagerActor::fsp_EllipticCurveTypeFromStr(CStr const &_String)
+	CPublicKeySetting CAcmeManagerActor::fsp_EllipticCurveFromStr(CStr const &_String)
 	{
-		if (_String == "secp256r1")
-			return EPublicKeyType::mc_EC_Secp256r1;
-		else if (_String == "secp384r1")
-			return EPublicKeyType::mc_EC_Secp384r1;
-		else if (_String == "secp521r1")
-			return EPublicKeyType::mc_EC_Secp521r1;
-		else if (_String == "X25519")
-			return EPublicKeyType::mc_EC_X25519;
-		else
-			DMibError("Unknown elliptic key type: {}"_f << _String);
-	}
-
-	CStr CAcmeManagerActor::fsp_EllipticCurveTypeToStr(EPublicKeyType _Type)
-	{
-		switch (_Type)
+		auto Setting = fg_PublicKeySettingFromString(_String);
+		switch (Setting.f_GetTypeID())
 		{
-		case EPublicKeyType::mc_EC_Secp256r1: return "secp256r1";
-		case EPublicKeyType::mc_EC_Secp384r1: return "secp384r1";
-		case EPublicKeyType::mc_EC_Secp521r1: return "secp521r1";
-		case EPublicKeyType::mc_EC_X25519: return "X25519";
-		default: break;
+		case EPublicKeyType::mc_EC_Secp256r1:
+		case EPublicKeyType::mc_EC_Secp384r1:
+		case EPublicKeyType::mc_EC_Secp521r1:
+		case EPublicKeyType::mc_EC_X25519:
+			return Setting;
+		default: DMibError("'{}' is not an elliptic curve"_f << _String);
 		}
-		return "Unknown";
 	}
 
 	void CAcmeManagerActor::fp_ParseSettings(CEJsonSorted const &_Params, CDomainSettings &o_Settings)
@@ -51,7 +38,7 @@ namespace NMib::NWebApp::NAcmeManager
 			o_Settings.m_bIncludeWildcard = pValue->f_Boolean();
 
 		if (auto pValue = _Params.f_GetMember("EllipticCurveType", EJsonType_String))
-			o_Settings.m_EllipticCurveType = fsp_EllipticCurveTypeFromStr(pValue->f_String());
+			o_Settings.m_EllipticCurveType = fsp_EllipticCurveFromStr(pValue->f_String());
 
 		if (auto pValue = _Params.f_GetMember("RSAKeyLength", EJsonType_Integer))
 			o_Settings.m_RSASettings.m_KeyLength = pValue->f_Integer();
@@ -105,7 +92,7 @@ namespace NMib::NWebApp::NAcmeManager
 		Domain["IncludeWildcard"] = _Settings.m_bIncludeWildcard;
 		Domain["ManualDNSChallenge"] = _Settings.m_bManualDNSChallenge;
 		Domain["AlternateChain"] = _Settings.m_AlternateChain;
-		Domain["EllipticCurveType"] = fsp_EllipticCurveTypeToStr(_Settings.m_EllipticCurveType);
+		Domain["EllipticCurveType"] = fg_PublicKeySettingToString(_Settings.m_EllipticCurveType);
 		Domain["RSAKeyLength"] = _Settings.m_RSASettings.m_KeyLength;
 		switch (_Settings.m_AcmeDirectory)
 		{

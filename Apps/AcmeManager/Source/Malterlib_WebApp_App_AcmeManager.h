@@ -28,7 +28,7 @@ namespace NMib::NWebApp::NAcmeManager
 
 			CPublicKeySetting f_PublicKeySettings() const;
 
-			EPublicKeyType m_EllipticCurveType;
+			CPublicKeySetting m_EllipticCurveType = CPublicKeySettings_EC_Secp521r1{};
 			CPublicKeySettings_RSA m_RSASettings;
 			bool m_bGenerateRSA = true;
 			bool m_bGenerateEC = true;
@@ -93,8 +93,7 @@ namespace NMib::NWebApp::NAcmeManager
 		CEJsonSorted fp_SaveSettings(CDomainSettings const &_Settings);
 		void fp_SaveState(CDomain const &_Domain);
 
-		static EPublicKeyType fsp_EllipticCurveTypeFromStr(CStr const &_String);
-		static CStr fsp_EllipticCurveTypeToStr(EPublicKeyType _Type);
+		static CPublicKeySetting fsp_EllipticCurveFromStr(CStr const &_String);
 
 		TCFuture<void> fp_UpdateAllDomains(CStr _CreateAccountForDomainName);
 

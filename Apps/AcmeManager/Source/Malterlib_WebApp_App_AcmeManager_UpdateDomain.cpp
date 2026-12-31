@@ -462,21 +462,16 @@ namespace NMib::NWebApp::NAcmeManager
 		{
 			pDomainState->m_AcmeClientEC = fg_Construct(fAcmeDependencies());
 
-			auto fPublicKeySettings = [&]() -> CPublicKeySetting
-				{
-					switch (DomainSettings.m_EllipticCurveType)
-					{
-					case EPublicKeyType::mc_EC_Secp256r1: return CPublicKeySettings_EC_Secp256r1{};
-					case EPublicKeyType::mc_EC_Secp384r1: return CPublicKeySettings_EC_Secp384r1{};
-					case EPublicKeyType::mc_EC_Secp521r1: return CPublicKeySettings_EC_Secp521r1{};
-					case EPublicKeyType::mc_EC_X25519: return CPublicKeySettings_EC_X25519{};
-					case EPublicKeyType::mc_RSA: break;
-					}
-					return CPublicKeySettings_EC_Secp521r1{};
-				}
+			co_await fp_UpdateDomain_RunAcmeProtocol
+				(
+					_DomainName
+					, "EC"
+					, CPublicKeySetting(DomainSettings.m_EllipticCurveType)
+					, pDomainState->m_AcmeClientEC
+					, DomainSettings
+					, DomainSettingsJson
+				)
 			;
-
-			co_await fp_UpdateDomain_RunAcmeProtocol(_DomainName, "EC", fPublicKeySettings(), pDomainState->m_AcmeClientEC, DomainSettings, DomainSettingsJson);
 		}
 
 		fp_UpdateDomainStatus(*pDomain, pDomainState->m_SecretsManagerHostInfo, EStatusSeverity_Success, "All certificates issued and up to date");

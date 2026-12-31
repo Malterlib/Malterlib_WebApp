@@ -93,7 +93,7 @@ namespace NMib::NWebApp::NAcmeManager
 					Name
 					, Domain.m_Settings.m_bGenerateEC ? "true" : "false"
 					, Domain.m_Settings.m_bGenerateRSA ? "true" : "false"
-					, fsp_EllipticCurveTypeToStr(Domain.m_Settings.m_EllipticCurveType)
+					, fg_PublicKeySettingToString(Domain.m_Settings.m_EllipticCurveType)
 					, "{}"_f << Domain.m_Settings.m_RSASettings.m_KeyLength
 					, Domain.m_Settings.m_bIncludeWildcard ? "true" : "false"
 					, Domain.m_Settings.m_bManualDNSChallenge ? "true" : "false"
